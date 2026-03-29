@@ -1,0 +1,125 @@
+'use strict';
+
+const { v4: uuidv4 } = require('uuid');
+
+/** @type {import('sequelize-cli').Migration} */
+module.exports = {
+  async up(queryInterface) {
+    await queryInterface.bulkInsert('gst_rates', [
+      {
+        id: uuidv4(),
+        gst_percent: 0,
+        cgst_percent: 0,
+        sgst_percent: 0,
+        igst_percent: 0,
+        description: 'NIL Rate',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        id: uuidv4(),
+        gst_percent: 0.25,
+        cgst_percent: 0.125,
+        sgst_percent: 0.125,
+        igst_percent: 0.25,
+        description: '0.25 Rate',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        id: uuidv4(),
+        gst_percent: 1,
+        cgst_percent: 0.5,
+        sgst_percent: 0.5,
+        igst_percent: 1,
+        description: '1 Rate',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        id: uuidv4(),
+        gst_percent: 1.5,
+        cgst_percent: 0.75,
+        sgst_percent: 0.75,
+        igst_percent: 1.5,
+        description: '1.5 Rate',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        id: uuidv4(),
+        gst_percent: 3,
+        cgst_percent: 1.5,
+        sgst_percent: 1.5,
+        igst_percent: 3,
+        description: '3 Rate',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        id: uuidv4(),
+        gst_percent: 5,
+        cgst_percent: 2.5,
+        sgst_percent: 2.5,
+        igst_percent: 5,
+        description: '5 Rate',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        id: uuidv4(),
+        gst_percent: 6,
+        cgst_percent: 3,
+        sgst_percent: 3,
+        igst_percent: 6,
+        description: '6 Rate',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        id: uuidv4(),
+        gst_percent: 7.5,
+        cgst_percent: 3.75,
+        sgst_percent: 3.75,
+        igst_percent: 7.5,
+        description: '7.5 Rate',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        id: uuidv4(),
+        gst_percent: 12,
+        cgst_percent: 6,
+        sgst_percent: 6,
+        igst_percent: 12,
+        description: '12 Rate',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        id: uuidv4(),
+        gst_percent: 18,
+        cgst_percent: 9,
+        sgst_percent: 9,
+        igst_percent: 18,
+        description: '18 Rate',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        id: uuidv4(),
+        gst_percent: 28,
+        cgst_percent: 14,
+        sgst_percent: 14,
+        igst_percent: 28,
+        description: '28 Rate',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+    ]);
+  },
+
+  async down(queryInterface) {
+    await queryInterface.bulkDelete('gst_rates', null, {});
+  },
+};
